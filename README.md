@@ -25,8 +25,10 @@ This `BR2_EXTERNAL` tree provides following Buildroot configurations:
 6. `ti_release_am62p_sk_rt_defconfig` for RT-Linux
 7. `ti_release_am62lx_evm_defconfig` for Linux
 8. `ti_release_am62lx_evm_rt_defconfig` for RT-Linux
-9. `ti_release_am64x_evm_defconfig` for Linux
-10. `ti_release_am64x_evm_rt_defconfig` for RT-Linux
+9. `ti_release_am62d_evm_defconfig` for Linux
+10. `ti_release_am62d_evm_rt_defconfig` for RT-Linux
+11. `ti_release_am64x_evm_defconfig` for Linux
+12. `ti_release_am64x_evm_rt_defconfig` for RT-Linux
 
 It supports following platforms:
 - [SK-AM62](https://www.ti.com/tool/SK-AM62) - Sitara AM62x Starter Kit
@@ -34,6 +36,7 @@ It supports following platforms:
 - [SK-AM62B-P1](https://www.ti.com/tool/SK-AM62B-P1) - Sitara AM62B-P1 Starter Kit
 - [SK-AM62P-LP](https://www.ti.com/tool/SK-AM62P-LP) - Sitara AM62P Low-Power Starter Kit
 - [AM62L-EVM](https://www.ti.com/tool/TMDS62LEVM) - Sitara AM62L Evaluation Module
+- AM62D-EVM - Sitara AM62D Evaluation Module
 - [AM62X-SIP](https://www.ti.com/tool/SK-AM62-SIP) - Sitara AM62X System-in-Package (AM6254ATL)
 - [AM64X-EVM](https://www.ti.com/tool/PROCESSOR-SDK-AM64X) - Sitara AM64X Evaluation Module (AM642)
 
@@ -84,11 +87,11 @@ information refer
 
 | Platform     | Buildroot version tag | Buildroot External Tree Tag |
 | ------------ | --------------------- |-----------------------------|
-|  SK-AM62B    |      2026.05          |      12.01.00.05.03         |
-|  SK-AM62X-SIP|      2026.05          |      12.01.00.05.03         |
-|  SK-AM62P    |      2026.05          |      12.01.00.05.03         |
-|  AM62L-EVM   |      2026.05          |      12.01.00.05.03         |
-|  AM64X-EVM   |      2026.05          |      12.01.00.05.03         |
+|  SK-AM62B    |      2026.08          |      12.02.00.07.05         |
+|  SK-AM62X-SIP|      2026.08          |      12.02.00.07.05         |
+|  SK-AM62P    |      2026.08          |      12.02.00.07.05         |
+|  AM62L-EVM   |      2026.08          |      12.02.00.07.05         |
+|  AM64X-EVM   |      2026.08          |      12.02.00.07.05         |
 
 - Clone the Buildroot repository to local machine.
 
@@ -143,6 +146,12 @@ $ make BR2_EXTERNAL=../buildroot-external-TI ti_release_am62lx_evm_defconfig
 # For AM62LX RT-Linux
 $ make BR2_EXTERNAL=../buildroot-external-TI ti_release_am62lx_evm_rt_defconfig
 
+# For AM62D Linux
+$ make BR2_EXTERNAL=../buildroot-external-TI ti_release_am62d_evm_defconfig
+
+# For AM62D RT-Linux
+$ make BR2_EXTERNAL=../buildroot-external-TI ti_release_am62d_evm_rt_defconfig
+
 # For AM64X Linux
 $ make BR2_EXTERNAL=../buildroot-external-TI ti_release_am64x_evm_defconfig
 
@@ -153,10 +162,10 @@ $ make BR2_EXTERNAL=../buildroot-external-TI ti_release_am64x_evm_rt_defconfig
 - To further customize the Buildroot configuration, run `make menuconfig`. This
 step is optional but useful if you need to make specific adjustments.
 
-- Build the SD card image for SDK 11.02
+- Build the SD card image for SDK 12.02
 
 ```bash
-buildroot/ $ make TI_K3_BOOT_FIRMWARE_VERSION=11.02.08
+buildroot/ $ make TI_K3_BOOT_FIRMWARE_VERSION=12.02.00.07
 ```
 
 - This process compiles the necessary components and creates the root filesystem,
